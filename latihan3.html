@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website SMK</title>
+    <style>
+        /* Reset dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f0f6ff;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        /* Header */
+        #header {
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            color: white;
+            text-align: center;
+            padding: 20px 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            animation: fadeInDown 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        #header img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            transition: transform 0.6s ease;
+        }
+
+        /* Logo hanya muter kalau di-hover */
+        #header img:hover {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            background: #1e3a8a;
+            padding: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+
+        .navbar a:hover {
+            color: #93c5fd;
+            transform: scale(1.1);
+        }
+
+        /* Isi Konten */
+        .isi {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .isi img {
+            display: block;
+            margin: 0 auto 20px auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: transform 0.4s ease;
+        }
+
+        /* Efek hover pada foto sekolah */
+        .isi img:hover {
+            transform: scale(1.05);
+        }
+
+        .isi h1 {
+            text-align: center;
+            color: #1e40af;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease-in-out;
+        }
+
+        .isi p {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #e0f2fe;
+            border-left: 6px solid #2563eb;
+            border-radius: 8px;
+            transition: all 0.4s ease-in-out;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .isi p.show {
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .isi p:hover {
+            background: #bfdbfe;
+            transform: scale(1.02);
+        }
+
+        /* Animasi */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div id="header">
+        <img src="logo.jpg" alt="Logo SMK">
+        <h1>Website SMK BHAKTI NUSANTARA</h1>
+    </div>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <a href="https://smk.belajar.com" target="_blank">Tentang SMK BHAKTI NUSANTARA</a>
+        <a href="https://smkbhinus.jaringanidn.com/" target="_blank">Profile</a>
+        <a href="https://www.instagram.com/smkbhinusku?igsh=bzJrYjdhODFmaWYz" target="_blank">Sosial Media</a>
+        <a href="https://maps.app.goo.gl/1RZNfedhf71r9X128" target="_blank">Lokasi</a>
+    </div>
+
+    <!-- Page Content -->
+    <div class="isi">
+        <!-- Foto sekolah -->
+        <img src="RPL BROOO.jpg" alt="Foto SMK" width="300">
+
+        <h1>SMK BHAKTI NUSANTARA</h1>
+
+        <p>📌 <b>SMK Bhakti Nusantara Boja</b><br><br>
+        SMK Bhakti Nusantara Boja adalah sekolah menengah kejuruan swasta yang berada di Jl. Kaliwungu Km. 1, Desa Meteseh, Kecamatan Boja, Kabupaten Kendal, Jawa Tengah.<br><br>
+        Sekolah ini berdiri sejak tahun 1995 dan sudah memiliki izin operasional resmi dari pemerintah. Saat ini SMK Bhinus berstatus terakreditasi B, artinya kualitas pembelajaran, tenaga pendidik, dan fasilitasnya sudah memenuhi standar yang cukup baik.</p>
+
+        <p>🎓 <b>Jurusan / Program Keahlian</b><br><br>
+        Di SMK Bhakti Nusantara Boja ada beberapa jurusan unggulan yang sesuai dengan kebutuhan dunia kerja sekarang:<br><br>
+        - Teknik Komputer dan Jaringan (TKJ) – mempelajari komputer, jaringan internet, server, dan perakitan.<br>
+        - Rekayasa Perangkat Lunak (RPL) – fokus pada pemrograman, aplikasi, dan software.<br>
+        - Multimedia – belajar desain grafis, fotografi, editing video, animasi, dan broadcasting.</p>
+
+        <p>🏫 <b>Fasilitas Sekolah</b><br><br>
+        - Ruang kelas: lebih dari 10, sebagian besar dalam kondisi baik.<br>
+        - Laboratorium komputer: dilengkapi komputer dan jaringan internet.<br>
+        - Perpustakaan: tersedia ruang baca untuk siswa.<br>
+        - Ekstrakurikuler: pramuka, musik, seni tari, voli, beladiri, broadcast radio sekolah (Radio Bhinus 107.8 FM).<br>
+        - Lingkungan sekolah: cukup nyaman, hijau, dan kondusif untuk belajar.</p>
+
+        <p>👨‍🏫 <b>Guru & Siswa</b><br><br>
+        - Jumlah siswa sekitar 400+ orang dari kelas X, XI, dan XII.<br>
+        - Guru dan tenaga kependidikan mayoritas sudah berijazah S1 dan berpengalaman.<br>
+        - Mayoritas siswa beragama Islam, namun ada juga yang Kristen (Protestan & Katolik).</p>
+
+        <p>🌟 <b>Kegiatan Unggulan</b><br><br>
+        - Praktek Kerja Industri (Prakerin/PKL) di perusahaan atau instansi mitra.<br>
+        - Kunjungan industri ke kampus atau perusahaan teknologi, misalnya ke Bali (Primakara University).<br>
+        - Pelatihan sertifikasi untuk memperkuat keahlian siswa sebelum lulus.<br>
+        - Kegiatan seni dan olahraga untuk menyalurkan bakat siswa.</p>
+
+        <p>🧾 <b>Kesimpulan</b><br><br>
+        SMK Bhakti Nusantara Boja adalah sekolah kejuruan berbasis teknologi dan kreativitas yang cocok bagi siswa yang ingin:<br><br>
+        - Cepat siap kerja setelah lulus.<br>
+        - Belajar tentang komputer, jaringan, software, atau multimedia.<br>
+        - Tetap bisa melanjutkan kuliah dengan bekal keterampilan yang kuat.</p>
+    </div>
+
+    <!-- Script Animasi Scroll -->
+    <script>
+        const paragraphs = document.querySelectorAll('.isi p');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting){
+                    entry.target.classList.add('show');
+                }
+            });
+        }, {threshold: 0.2});
+
+        paragraphs.forEach(p => {
+            observer.observe(p);
+        });
+    </script>
+</body>
+</html>

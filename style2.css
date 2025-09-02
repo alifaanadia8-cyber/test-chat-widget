@@ -1,0 +1,47 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #e6f2ff; /* biru muda */
+}
+
+/* Header */
+#header {
+    background-color: #66b3ff; /* biru */
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #99ccff;
+    overflow: hidden;
+    text-align: center;
+}
+
+.navbar a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    padding: 14px 20px;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    background-color: #3385ff;
+}
+
+/* Konten */
+.isi {
+    text-align: center;
+    padding: 40px;
+}
+
+.isi img {
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+}
+
+.isi h2 {
+    color: #0059b3;
+}

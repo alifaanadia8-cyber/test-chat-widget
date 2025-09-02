@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kalkulator</title>
+  <style>
+    :root{
+      --bg:#7d9dde;
+      --panel:#85aaf3;
+      --card:#7fa0d2;
+      --accent:#5787db;
+      --btn:#70a8f2;
+      --btn-hover:#70a6ec;
+      --text:#222428;
+      --accent-dark:#5d707f;
+      --glass: rgba(87, 146, 234, 0.45);
+      --radius:12px;
+      --shadow: 0 10px 30px rgba(34,36,38,0.08);
+      font-family: Inter, UI-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(180deg,var(--bg), #ffffff);
+      color:var(--text);
+      padding:2rem;
+    }
+
+    .calculator {
+      width: 360px;
+      max-width:95vw;
+      background: linear-gradient(180deg,var(--panel), var(--card));
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .title{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:.5rem;
+      margin-bottom:12px;
+    }
+    .title h1{
+      font-size:1.05rem;
+      margin:0;
+      color:var(--accent-dark);
+      letter-spacing:0.2px;
+    }
+    .display {
+      width:100%;
+      background:var(--glass);
+      border-radius:10px;
+      padding: 12px 14px;
+      text-align:right;
+      font-size:1.6rem;
+      font-weight:600;
+      color:var(--text);
+      box-shadow: inset 0 -2px 6px rgba(0,0,0,0.02);
+      margin-bottom:14px;
+      word-break:break-all;
+    }
+    .sub-display {
+      font-size:0.85rem;
+      color:var(--accent);
+      opacity:0.95;
+      margin-bottom:6px;
+      text-align:right;
+    }
+
+    .keys {
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:10px;
+    }
+
+    button.key{
+      background:var(--btn);
+      border: none;
+      padding: 14px;
+      border-radius:10px;
+      font-size:1.05rem;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+      transition: transform .06s ease, background .12s ease;
+      color:var(--accent-dark);
+      user-select:none;
+    }
+    button.key:active{ transform: translateY(1px) scale(.998); }
+    button.key:hover{ background:var(--btn-hover); }
+
+    /* special keys */
+    .key.operator { background: linear-gradient(180deg,var(--accent),var(--accent-dark)); color:white; }
+    .key.equal { grid-column: span 2; background: linear-gradient(180deg,#4b4f52,#333638); color:white; }
+    .key.clear { background: linear-gradient(180deg,#ff6b6b,#ff4d4d); color:white; }
+    .key.span2{ grid-column: span 2; }
+
+    /* smaller on small screens */
+    @media (max-width:420px){
+      .calculator{ padding:14px }
+      .display{ font-size:1.3rem; padding:10px 12px }
+      .title h1{ font-size:.95rem }
+      button.key{ padding:11px; font-size:.95rem }
+    }
+
+    /* subtle focus for keyboard accessibility */
+    button.key:focus{ outline: 3px solid rgba(158,161,166,0.18); outline-offset:2px; }
+  </style>
+</head>
+<body>
+  <div class="calculator" role="application" aria-label="Kalkulator warna abu">
+    <div class="title">
+      <h1>Kalkulator — Tema Abu</h1>
+      <div style="font-size:.85rem;color:var(--accent);">Simple & Aman</div>
+    </div>
+
+    <div class="sub-display" id="history" aria-hidden="true">&nbsp;</div>
+    <div id="display" class="display" role="textbox" aria-label="Layar kalkulator">0</div>
+
+    <div class="keys" aria-hidden="false">
+      <button class="key clear" data-action="clear">C</button>
+      <button class="key" data-action="back">⌫</button>
+      <button class="key operator" data-value="(">(</button>
+      <button class="key operator" data-value=")">)</button>
+
+      <button class="key" data-value="7">7</button>
+      <button class="key" data-value="8">8</button>
+      <button class="key" data-value="9">9</button>
+      <button class="key operator" data-value="/">÷</button>
+
+      <button class="key" data-value="4">4</button>
+      <button class="key" data-value="5">5</button>
+      <button class="key" data-value="6">6</button>
+      <button class="key operator" data-value="*">×</button>
+
+      <button class="key" data-value="1">1</button>
+      <button class="key" data-value="2">2</button>
+      <button class="key" data-value="3">3</button>
+      <button class="key operator" data-value="-">−</button>
+
+      <button class="key span2" data-value="0">0</button>
+      <button class="key" data-value=".">.</button>
+      <button class="key operator" data-value="+">+</button>
+
+      <button class="key equal" data-action="calculate">=</button>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const displayEl = document.getElementById('display');
+      const historyEl = document.getElementById('history');
+      const keys = document.querySelectorAll('button.key');
+      let expr = ''; // expression string shown to eval
+      let lastResult = null;
+
+      // allowed characters for safety
+      const ALLOWED = /^[0-9+\-*/().\s]*$/;
+
+      function render(){
+        displayEl.textContent = expr === '' ? '0' : expr;
+        historyEl.textContent = lastResult !== null ? `Hasil: ${lastResult}` : '\u00A0';
+      }
+
+      function append(value){
+        // convert display-friendly operators to actual math ones if needed
+        expr += value;
+        render();
+      }
+
+      function backspace(){
+        expr = expr.slice(0, -1);
+        render();
+      }
+
+      function clearAll(){
+        expr = '';
+        lastResult = null;
+        render();
+      }
+
+      function safeEval(s){
+        // trim and replace unicode operators with ascii
+        const normalized = s.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').trim();
+        if (!ALLOWED.test(normalized)) throw new Error('Ekspresi mengandung karakter tidak diizinkan.');
+        // disallow sequential operators like /** or // or */ etc (basic check)
+        if (/[^0-9)\s.][^0-9(.\s]/.test(normalized)) {
+          // this pattern is conservative; continue and rely on try/catch
+        }
+        // Evaluate using Function constructor (safer than raw eval in some contexts)
+        // still only use with client-side trusted input
+        return Function('"use strict"; return (' + normalized + ')')();
+      }
+
+      function calculate(){
+        try {
+          if (expr.trim() === '') return;
+          const result = safeEval(expr);
+          // format result: if integer display as integer else round sensible
+          const out = (Number.isFinite(result) && Math.floor(result) !== result)
+            ? parseFloat(result.toFixed(10)).toString()
+            : String(result);
+          lastResult = out;
+          expr = out;
+          render();
+        } catch (err){
+          displayEl.textContent = 'Error';
+          setTimeout(render, 900);
+        }
+      }
+
+      // button clicks
+      keys.forEach(k=>{
+        k.addEventListener('click', ()=> {
+          const val = k.getAttribute('data-value');
+          const action = k.getAttribute('data-action');
+          if (action === 'clear') clearAll();
+          else if (action === 'back') backspace();
+          else if (action === 'calculate') calculate();
+          else if (val !== null){
+            // replace ÷ and × shown on buttons with ascii for evaluation
+            const map = { '×':'*', '÷':'/', '−':'-' };
+            append(map[val] ?? val);
+          }
+        });
+      });
+
+      // keyboard support
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); calculate(); return; }
+        if (e.key === 'Backspace') { e.preventDefault(); backspace(); return; }
+        if (e.key === 'Escape') { e.preventDefault(); clearAll(); return; }
+        // allowed keys: digits, operators, parentheses, dot
+        const key = e.key;
+        if ((/^[0-9+\-*/().]$/).test(key)) {
+          e.preventDefault();
+          // map keyboard * and / are fine; for minus map normal minus
+          append(key);
+        }
+      });
+
+      // init
+      render();
+    })();
+  </script>
+</body>
+</html>

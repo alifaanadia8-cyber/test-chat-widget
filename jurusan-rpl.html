@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jurusan RPL — Rekayasa Perangkat Lunak</title>
+  <meta name="description" content="Profil Jurusan RPL (Rekayasa Perangkat Lunak) dengan nuansa merah lembut: informasi kompetensi, kurikulum, fasilitas, dan karya siswa." />
+  <style>
+    :root {
+      /* Palet merah lembut */
+      --rose-25: #fff9f9;
+      --rose-50: #fff5f5;
+      --rose-100: #ffeaea;
+      --rose-150: #ffe3e3;
+      --rose-200: #ffcfcf;
+      --rose-300: #ffb3b3;
+      --rose-400: #ff8f8f;
+      --rose-500: #ff7070;
+      --rose-600: #e34d4d;
+      --rose-700: #c43f3f;
+      --ink-900: #1b1b1b;
+      --ink-700: #383838;
+      --ink-500: #646464;
+      --white: #ffffff;
+      --radius-2xl: 1.25rem;
+      --radius-xl: 1rem;
+      --shadow-soft: 0 10px 35px rgba(227,77,77,.12);
+      --shadow-card: 0 12px 24px rgba(227,77,77,.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--ink-900);
+      background: linear-gradient(180deg,var(--rose-25),var(--rose-50));
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* Header / Navbar */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(8px);
+      background: color-mix(in oklab, var(--rose-50), rgba(255,255,255,.4) 35%);
+      border-bottom: 1px solid color-mix(in oklab, var(--rose-150), transparent 60%);
+      animation: slideDown 0.6s ease;
+    }
+    .container { max-width: 1120px; margin-inline: auto; padding: 0 1rem; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: .85rem 0; }
+    .brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; }
+    .brand-badge {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg,var(--rose-300),var(--rose-500));
+      box-shadow: var(--shadow-soft);
+      display: grid; place-items: center; color: var(--white); font-size: .9rem;
+    }
+    .menu { display: flex; gap: 1rem; align-items: center; }
+    .menu a {
+      padding: .55rem .8rem; border-radius: .7rem; color: var(--ink-700);
+      transition: background 0.3s;
+    }
+    .menu a:hover { background: var(--rose-100); }
+    .cta {
+      background: var(--rose-600); color: var(--white); font-weight: 600;
+      padding: .6rem .9rem; border-radius: .8rem; box-shadow: var(--shadow-soft);
+      transition: transform 0.3s, background 0.3s;
+    }
+    .cta:hover { transform: scale(1.05); background: var(--rose-500); }
+
+    /* Hero */
+    .hero { padding: 5.5rem 0 3rem; }
+    .hero-wrap {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: center;
+    }
+    .pill {
+      display: inline-flex; gap: .5rem; align-items: center; border-radius: 999px;
+      padding: .35rem .7rem; border: 1px solid var(--rose-150);
+      background: var(--rose-50); color: var(--rose-700); font-size: .85rem;
+      animation: fadeIn 1s ease;
+    }
+    .title {
+      font-size: clamp(2rem,5vw,3rem); line-height: 1.05; margin: .5rem 0 .75rem;
+      color: var(--ink-900);
+    }
+    .lead { font-size: 1.05rem; color: var(--ink-700); }
+    .hero-card {
+      background: linear-gradient(160deg,var(--white),var(--rose-50));
+      border: 1px solid var(--rose-150);
+      border-radius: var(--radius-2xl);
+      padding: 1rem; box-shadow: var(--shadow-card);
+      animation: fadeUp 1s ease;
+    }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 1rem; }
+    .stat {
+      background: var(--white); border: 1px solid var(--rose-150);
+      border-radius: 1rem; padding: 1rem; text-align: center;
+      transition: transform 0.3s;
+    }
+    .stat:hover { transform: translateY(-5px); }
+    .stat h3 { margin: .2rem 0 0; font-size: 1.35rem; color: var(--rose-700); }
+    .stat p { margin: .15rem 0 0; color: var(--ink-500); font-size: .9rem; }
+
+    /* Sections */
+    section { padding: 3.5rem 0; }
+    .section-title { font-size: 1.7rem; margin: 0 0 1.2rem; color: var(--ink-900); }
+    .grid { display: grid; gap: 1.2rem; }
+    .grid.cols-3 { grid-template-columns: repeat(3,1fr); }
+    .grid.cols-2 { grid-template-columns: repeat(2,1fr); }
+    .card {
+      background: var(--white); border: 1px solid var(--rose-150);
+      border-radius: var(--radius-xl);
+      padding: 1.1rem; box-shadow: var(--shadow-soft);
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: fadeIn 1s ease;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); }
+    .card h4 { margin: .2rem 0 .5rem; color: var(--ink-900); }
+    .card p { margin: 0; color: var(--ink-700); }
+    .badge {
+      display: inline-block; background: var(--rose-100); color: var(--rose-700);
+      padding: .28rem .6rem; border-radius: .6rem; font-size: .8rem;
+      border: 1px solid var(--rose-150);
+    }
+
+    /* Timeline */
+    .timeline { position: relative; margin-top: .5rem; }
+    .timeline::before {
+      content: ""; position: absolute; left: 14px; top: 0; bottom: 0;
+      width: 2px; background: var(--rose-200);
+    }
+    .step { position: relative; padding-left: 2.5rem; margin: 1rem 0; }
+    .dot {
+      position: absolute; left: 7px; top: .2rem; width: 14px; height: 14px;
+      border-radius: 999px; background: var(--rose-500); outline: 3px solid var(--rose-100);
+      animation: pulse 2s infinite;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--rose-100); border-top: 1px solid var(--rose-150);
+      padding: 2rem 0; margin-top: 2rem;
+    }
+    .foot {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      justify-content: space-between; align-items: center; color: var(--ink-700);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: .7; }
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-wrap { grid-template-columns: 1fr; }
+      .grid.cols-3 { grid-template-columns: 1fr 1fr; }
+      .grid.cols-2 { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .menu { display: none; }
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-badge">RPL</div>
+        <span>Rekayasa Perangkat Lunak</span>
+      </div>
+      <div class="menu">
+        <a href="#tentang">Tentang</a>
+        <a href="#kompetensi">Kompetensi</a>
+        <a href="#kurikulum">Kurikulum</a>
+        <a href="#karya">Karya</a>
+        <a class="cta" href="#daftar">Daftar</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container hero-wrap">
+      <div>
+        <span class="pill">🌸 Nuansa Merah Lembut</span>
+        <h1 class="title">Jurusan RPL — Membangun <em>Software</em>, Menyelesaikan Masalah Nyata</h1>
+        <p class="lead">Di RPL, kamu belajar merancang, membuat, menguji, dan merawat perangkat lunak. Mulai dari <strong>website</strong>, <strong>aplikasi mobile</strong>, hingga <strong>basis data</strong> — semuanya dibalut praktik industri.</p>
+      </div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1600&auto=format&fit=crop" alt="Ilustrasi ngoding" style="border-radius:1rem;border:1px solid var(--rose-150)">
+        <div class="stats">
+          <div class="stat"><h3>3</h3><p>Tahun Pembelajaran</p></div>
+          <div class="stat"><h3>5+</h3><p>Stack Teknologi</p></div>
+          <div class="stat"><h3>100%</h3><p>Proyek Berbasis Praktik</p></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tentang RPL -->
+  <section id="tentang">
+    <div class="container">
+      <h2 class="section-title">Apa itu RPL?</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h4>Fokus Utama</h4>
+          <p>Rekayasa Perangkat Lunak (RPL) adalah bidang yang mempelajari proses pengembangan perangkat lunak yang terstruktur: <em>analisis kebutuhan</em>, <em>perancangan</em>, <em>implementasi</em>, <em>pengujian</em>, dan <em>pemeliharaan</em>.</p>
+        </div>
+        <div class="card">
+          <h4>Kenapa Memilih RPL?</h4>
+          <p>Karena industri digital tumbuh pesat. Lulusan RPL dibutuhkan sebagai <strong>Web Developer</strong>, <strong>Mobile Developer</strong>, <strong>QA Engineer</strong>, <strong>UI/UX Designer</strong>, hingga <strong>DevOps</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kompetensi -->
+  <section id="kompetensi">
+    <div class="container">
+      <h2 class="section-title">Kompetensi Lulusan</h2>
+      <div class="grid cols-3">
+        <div class="card"><span class="badge">Frontend</span><h4>Pemrograman Web</h4><p>Menguasai HTML, CSS, dan JavaScript untuk membangun tampilan website yang responsif dan ramah pengguna.</p></div>
+        <div class="card"><span class="badge">Backend</span><h4>Pengembangan Server</h4><p>Membuat API dengan Node.js / PHP / Python, mengelola autentikasi, serta menghubungkan layanan eksternal.</p></div>
+        <div class="card"><span class="badge">Database</span><h4>Manajemen Data</h4><p>Merancang skema basis data, menulis query SQL, dan memahami optimasi kinerja.</p></div>
+        <div class="card"><span class="badge">Mobile</span><h4>Aplikasi Android</h4><p>Membangun aplikasi menggunakan Kotlin/Flutter, memanfaatkan API dan penyimpanan lokal/cloud.</p></div>
+        <div class="card"><span class="badge">Quality</span><h4>Pengujian & QA</h4><p>Unit test, integration test, dan best practice untuk memastikan kualitas perangkat lunak.</p></div>
+        <div class="card"><span class="badge">Soft Skills</span><h4>Kolaborasi Tim</h4><p>Git & GitHub, Agile/Scrum, komunikasi efektif, dan dokumentasi teknis.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kurikulum -->
+  <section id="kurikulum">
+    <div class="container">
+      <h2 class="section-title">Kurikulum Ringkas</h2>
+      <div class="card">
+        <div class="timeline">
+          <div class="step"><div class="dot"></div><h4>Kelas X — Dasar-Dasar</h4><p>Logika pemrograman, HTML & CSS, dasar Python/JavaScript, pengantar basis data.</p></div>
+          <div class="step"><div class="dot"></div><h4>Kelas XI — Penguatan</h4><p>Frontend lanjutan, backend (REST API), SQL, version control, UI/UX dasar.</p></div>
+          <div class="step"><div class="dot"></div><h4>Kelas XII — Penerapan</h4><p>Proyek akhir, magang industri, DevOps dasar, pengujian otomatis, portofolio kerja.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Karya -->
+  <section id="karya">
+    <div class="container">
+      <h2 class="section-title">Karya Siswa</h2>
+      <div class="grid cols-3">
+        <figure class="card"><img src="https://images.unsplash.com/photo-1517433456452-f9633a875f6f?q=80&w=1600&auto=format&fit=crop" alt="Dashboard web" style="border-radius:.8rem;margin-bottom:.6rem;border:1px solid var(--rose-150)"><figcaption>Aplikasi Dashboard Penjualan (Web)</figcaption></figure>
+        <figure class="card"><img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=1600&auto=format&fit=crop" alt="Aplikasi mobile" style="border-radius:.8rem;margin-bottom:.6rem;border:1px solid var(--rose-150)"><figcaption>To-Do App Sinkron Cloud (Mobile)</figcaption></figure>
+        <figure class="card"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1600&auto=format&fit=crop" alt="Tim kolaborasi" style="border-radius:.8rem;margin-bottom:.6rem;border:1px solid var(--rose-150)"><figcaption>Project Scrum Sprint — Kolaborasi Tim</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fasilitas -->
+  <section id="fasilitas">
+    <div class="container">
+      <h2 class="section-title">Fasilitas</h2>
+      <div class="grid cols-3">
+        <div class="card"><h4>Lab Komputer Modern</h4><p>PC spesifikasi pengembangan, koneksi internet stabil, dan proyektor interaktif.</p></div>
+        <div class="card"><h4>Perangkat Praktikum</h4><p>Perangkat Android untuk uji coba aplikasi, server lokal, dan alat jaringan.</p></div>
+        <div class="card"><h4>Ruang Kreatif

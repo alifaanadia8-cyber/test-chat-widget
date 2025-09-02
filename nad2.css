@@ -1,0 +1,44 @@
+body {
+  background-color: #222; /* warna latar belakang */
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+/* Style umum kotak chat */
+.chat-box {
+  width: 600px;       /* agak panjang */
+  min-height: 80px;   /* tidak terlalu besar */
+  border-radius: 16px;
+  border: 3px solid #8b5e3c;
+  margin: 15px auto;
+  padding: 12px 20px;
+  box-shadow: 4px 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Header kotak */
+.chat-header {
+  display: inline-block;
+  background: #8b5e3c; /* coklat tua */
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+/* Isi pesan */
+.chat-message {
+  font-size: 15px;
+  color: #333;
+  margin-top: 5px;
+}
+
+/* Variasi warna kotak */
+.chat-box.white {
+  background: #fff8ef;   /* putih krem */
+}
+
+.chat-box.orange {
+  background: #ffd9a3;   /* oranye muda */
+}

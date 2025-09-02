@@ -1,0 +1,249 @@
+body{
+  background-color: #154D71;
+  color: white;
+}
+.sidebar {
+  height: 100%;
+  width: 160px;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: #1C6EA4;
+  overflow-x: hidden;
+  padding-top: 1px;
+}
+
+/* Style sidebar links */
+.sidebar a {
+  padding: 6px 8px 6px 16px;
+  text-decoration: none;
+  font-size: 20px;
+  color: #1a1919;
+  display: block;
+}
+
+/* Style links on mouse-over */
+.sidebar a:hover {
+  opacity: 0.7;
+}
+
+/* Style the main content */
+.main {
+  margin-left: 160px; /* Same as the width of the sidenav */
+  padding: 0px 10px;
+}
+
+/* Add media queries for small screens (when the height of the screen is less than 450px, add a smaller padding and font-size) */
+@media screen and (max-height: 450px) {
+  .sidebar {padding-top: 15px;}
+  .sidebar a {font-size: 18px;}
+}
+
+#home h2{
+  text-align: center;
+}
+.sidebar{
+ animation: mymove 1s;
+  animation-fill-mode: forwards;
+}
+@keyframes mymove{
+  from{left: -200px;}
+  to{right: 200px;}
+}
+.text{
+  color: white;
+  text-align: center;
+  position: relative;
+  animation-name: example;
+  animation-duration: 3s;
+}
+.konan{
+  animation: example 3s;
+  position: relative;
+}
+@keyframes example {
+  0% {bottom: 0; top: -100px;}
+  50%{bottom: 100px; top: 0;}
+}
+
+#home img{
+  width: 1000px;
+}
+
+#home h1{
+  text-align: center;
+}
+.kanan{
+  margin-left: 200px;
+  word-wrap: none;
+  animation: kanan 8s;
+  animation-fill-mode: backwards;
+}
+.kanan2{
+  margin-left: 200px;
+  word-wrap: none;
+  animation: kanan 10s;
+  animation-fill-mode: backwards;
+}
+@keyframes kanan{
+  from{right: -100%;}
+  to{left: 100%;}
+}
+#home img{
+  width: 2%;
+}
+input[type=text], select, textarea {
+  width: 100%; 
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px; 
+  box-sizing: border-box; 
+  margin-top: 6px;  
+  margin-bottom: 16px; 
+  resize: vertical 
+}
+
+
+input[type=submit] {
+  background-color: #154D71;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* When moving the mouse over the submit button, add a darker green color */
+input[type=submit]:hover {
+  background-color: #33A1E0;
+}
+
+.container {
+  border-radius: 5px;
+  background-color: #33A1E0;
+  padding: 20px;
+  width: 500px;
+  margin-left: 30%;
+}
+.scroll-container {
+  overflow: auto;
+  white-space: nowrap;
+  padding: 10px;
+  margin-left: 200px;
+}
+
+div.scroll-container img {
+  display: inline-block;
+  height: 150px;             /* Tinggi gambar */
+  margin-right: 15px;        /* Jarak antar gambar */
+  border-radius: 8px;
+  object-fit: cover;         /* Agar gambar proporsional */
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.scroll-container img:last-child {
+  margin-right: 0;           /* Hilangkan margin kanan gambar terakhir */
+}
+/* Efek hover pada gambar */
+.scroll-container img:hover {
+  transform: scale(1.05);
+}
+#services h1{
+  text-align: center;
+}
+.fa {
+  padding: 10px;
+  font-size: 10px;
+  width: 50px;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Add a hover effect if you want */
+.fa:hover {
+  opacity: 0.7;
+}
+
+/* Set a specific color for each brand */
+
+/* Facebook */
+.fa-instagram {
+  background: #da115e;
+  color: white;
+}
+
+/* Twitter */
+.fa-whatsapp {
+  background: #05ce20;
+  color: white;
+}
+.fa-telegram{
+  background: #058fc5;
+  color: white;
+}
+.fa {
+  padding: 10px;
+  font-size: 10px;
+  width: 20px;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 50%;
+  margin-top: 25px;
+}
+.fa-fw{
+  background-color: white;
+}
+.from-left{
+  transform: translateX(-100%);
+  animation: fromleft 1s forwards;
+}
+@keyframes fromleft{
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+#home img{
+  margin-left: 500px;
+  width: 25%;
+}
+.block {
+  animation: appear 2s linear;
+  animation-timeline: view();
+  animation-range: 0%;
+}
+@keyframes appear{
+  from{
+    opacity: 0.8;
+    transform: scale(0.75);
+  }
+  to{
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+footer{
+  text-align: center;
+  padding-top: 50px;
+}
+.kinan{
+  transform: translateX(-100%);
+  animation: kinan 1s forwards;
+}
+@keyframes kinan{
+  to{transform: translateX(0);
+  opacity: 1;}
+}
+.kinan2{
+  transform: translateX(-100%);
+  animation: kinan 1.2s forwards;
+}
+.kinan3{
+  transform: translateX(-100%);
+  animation: kinan 1.4s forwards;
+}
+.kinan4{
+  transform: translateX(-100%);
+  animation: kinan 1.6s forwards;
+}

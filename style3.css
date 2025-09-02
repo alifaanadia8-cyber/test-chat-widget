@@ -1,0 +1,32 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    background-color: #333;
+    color: white;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 15px;
+}
+
+.navbar h1 {
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.isi {
+    padding: 20px;
+    text-align: center;
+}
+
+.isi h1 {
+    margin: 15px 0;
+}
+
+.isi p {
+    text-align: justify;
+}

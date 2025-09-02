@@ -1,0 +1,74 @@
+/* === Umum === */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f9f9f9; /* latar belakang soft */
+    color: #333;
+    line-height: 1.6;
+}
+
+/* === Header === */
+#header {
+    background: linear-gradient(135deg, #4CAF50, #2E8B57);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    animation: fadeInDown 1s ease-in-out;
+}
+
+.logo {
+    width: 80px;  
+    height: auto;
+    margin-bottom: 10px;
+}
+
+/* Judul */
+h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: white;
+}
+
+/* Subjudul & heading lain */
+h2, h3 {
+    color: #2E8B57;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* === Section === */
+section {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    animation: fadeIn 1s ease-in-out;
+}
+
+section:hover {
+    transform: translateY(-5px);
+    transition: 0.3s;
+}
+
+/* === Footer === */
+footer {
+    background: #2E8B57;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    margin-top: 30px;
+}
+
+/* === Animasi === */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
